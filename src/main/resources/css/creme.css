@@ -1,0 +1,193 @@
+/* ARQUIVO: src/main/resources/css/creme.css */
+
+.root {
+    /* --- PALETA DE CORES (MODO CREME / SÉPIA) --- */
+    -color-bg-app: #fdf6e3;        /* Fundo da Janela (Bege Creme Suave) */
+    -color-bg-card: #fffbf0;       /* Fundo dos Cards (Papel Antigo/Amarelado) */
+    -color-bg-input: #fcf4dc;      /* Fundo dos Inputs (Bege ligeiramente mais escuro) */
+
+    -color-fg-primary: #5d4037;    /* Texto Principal (Marrom Café) - Melhor contraste que preto */
+    -color-fg-secondary: #8d6e63;  /* Texto Secundário (Marrom Terra) */
+
+    -color-border: #d7ccc8;        /* Bordas (Bege escuro) */
+    -color-accent: #d35400;        /* Cor de Destaque (Laranja Queimado/Tijolo) */
+    -color-accent-text: #ffffff;   /* Texto branco sobre o laranja */
+
+    /* Configurações Globais JavaFX */
+    -fx-font-family: 'Segoe UI', sans-serif;
+    -fx-font-size: 14px;
+
+    /* Overrides */
+    -fx-base: #fffbf0;
+    -fx-background: -color-bg-app;
+    -fx-control-inner-background: -color-bg-card;
+    -fx-text-base-color: -color-fg-primary;
+}
+
+/* ===============================================
+   1. ESTRUTURA E CONTAINERS
+   =============================================== */
+
+.painel-fundo {
+    -fx-background-color: -color-bg-app;
+}
+
+/* Cards com Sombra Quente (Tom de marrom em vez de preto) */
+.card {
+    -fx-background-color: -color-bg-card;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-color: -color-border;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(three-pass-box, rgba(93, 64, 55, 0.15), 10, 0, 0, 2);
+}
+
+/* ===============================================
+   2. TIPOGRAFIA
+   =============================================== */
+
+.titulo-grande {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-fg-primary;
+}
+
+.texto-destaque {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-accent;
+}
+
+.texto-comum {
+    -fx-text-fill: -color-fg-secondary;
+}
+
+.label {
+    -fx-text-fill: -color-fg-primary;
+}
+
+/* ===============================================
+   3. BOTÕES (Efeito Tátil Suave)
+   =============================================== */
+
+.button {
+    -fx-background-color: -color-bg-card;
+    -fx-text-fill: -color-fg-primary;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-border-color: -color-border;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    /* Sombra marrom suave */
+    -fx-effect: dropshadow(three-pass-box, rgba(93, 64, 55, 0.15), 3, 2, 0, 0);
+}
+
+.button:hover {
+    -fx-background-color: #fff8e1; /* Clareia para um tom manteiga */
+    -fx-border-color: -color-accent;
+}
+
+.button:pressed {
+    -fx-background-color: #efebe9;
+    -fx-effect: none;
+    -fx-translate-y: 1px;
+}
+
+/* Botões Gigantes da Home */
+.big-action-btn {
+    -fx-background-color: -color-bg-card;
+    -fx-text-fill: -color-fg-primary;
+    -fx-font-size: 16px;
+    -fx-background-radius: 12px;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 12px;
+    -fx-effect: dropshadow(three-pass-box, rgba(93, 64, 55, 0.15), 8, 4, 0, 1);
+}
+
+/* ===============================================
+   4. INPUTS (Efeito Afundado Quente)
+   =============================================== */
+
+.text-field, .text-area, .date-picker .text-field, .combo-box {
+    -fx-background-color: -color-bg-input;
+    -fx-text-fill: -color-fg-primary;
+    -fx-prompt-text-fill: derive(-color-fg-secondary, 30%);
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: transparent;
+    /* Sombra interna marrom bem suave */
+    -fx-effect: inner-shadow(three-pass-box, rgba(93, 64, 55, 0.08), 3, 0, 0, 1);
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused {
+    -fx-background-color: -color-bg-card;
+    -fx-effect: dropshadow(three-pass-box, -color-accent, 5, 0, 0, 0);
+}
+
+/* Combo Box Dropdown */
+.combo-box-popup .list-view {
+    -fx-background-color: -color-bg-card;
+    -fx-effect: dropshadow(three-pass-box, rgba(93, 64, 55, 0.2), 8, 0, 0, 2);
+}
+.combo-box-popup .list-view .list-cell {
+    -fx-text-fill: -color-fg-primary;
+}
+.combo-box-popup .list-view .list-cell:filled:selected,
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: white;
+}
+
+/* ===============================================
+   5. TABELAS E LISTAS
+   =============================================== */
+
+.table-view, .list-view {
+    -fx-background-color: transparent;
+    -fx-base: -color-bg-card;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -color-border transparent;
+    -fx-font-weight: bold;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -color-fg-primary;
+}
+
+/* Linhas da Tabela */
+.table-row-cell:hover {
+    -fx-background-color: #fff3e0; /* Hover levemente alaranjado/creme */
+}
+.table-row-cell:selected {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: white;
+}
+.table-row-cell:selected .text {
+    -fx-fill: white;
+}
+
+/* ===============================================
+   6. SCROLLBARS (Tons de Madeira/Terra)
+   =============================================== */
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+.scroll-bar .thumb {
+    -fx-background-color: #d7ccc8; /* Bege escuro */
+    -fx-background-radius: 10px;
+}
+.scroll-bar .thumb:hover {
+    -fx-background-color: #a1887f; /* Marrom claro no hover */
+}
+.scroll-bar .track {
+    -fx-background-color: transparent;
+}

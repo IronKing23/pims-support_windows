@@ -1,0 +1,205 @@
+/* ARQUIVO: src/main/resources/css/dark.css */
+
+.root {
+    /* --- PALETA DE CORES (MODO DARK) --- */
+    -color-bg-app: #1e1e2e;        /* Fundo da Janela (Azul Noturno profundo) */
+    -color-bg-card: #2a2a3c;       /* Fundo dos Cards (Cinza-azulado) */
+    -color-bg-input: #232333;      /* Fundo dos Inputs */
+
+    -color-fg-primary: #e0e0e0;    /* Texto Principal (Branco gelo) */
+    -color-fg-secondary: #a0a0a0;  /* Texto Secundário (Cinza médio) */
+
+    -color-border: #3a3a4c;        /* Bordas discretas */
+    -color-accent: #f39c12;        /* Cor de Destaque (Laranja/Gold) */
+    -color-accent-text: #1e1e2e;   /* Texto preto sobre o laranja (para botões) */
+
+    /* NOVA VARIÁVEL: Cor de Fundo da Seleção (Cinza Neutro Suave) */
+    -color-selection-bg: #3f3f50;
+
+    /* Configurações Globais JavaFX */
+    -fx-font-family: 'Segoe UI', sans-serif;
+    -fx-font-size: 14px;
+
+    /* Overrides fundamentais */
+    -fx-base: #2a2a3c;
+    -fx-background: -color-bg-app;
+    -fx-control-inner-background: -color-bg-card;
+    -fx-text-base-color: -color-fg-primary;
+}
+
+/* ===============================================
+   1. ESTRUTURA E CONTAINERS
+   =============================================== */
+
+.painel-fundo {
+    -fx-background-color: -color-bg-app;
+}
+
+.card {
+    -fx-background-color: -color-bg-card;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-color: -color-border;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 10, 0, 0, 2);
+}
+
+/* ===============================================
+   2. TIPOGRAFIA
+   =============================================== */
+
+.titulo-grande {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-fg-primary;
+}
+
+.texto-destaque {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-accent;
+}
+
+.texto-comum {
+    -fx-text-fill: -color-fg-secondary;
+}
+
+.label {
+    -fx-text-fill: -color-fg-primary;
+}
+
+/* ===============================================
+   3. BOTÕES (Efeito Tátil Dark)
+   =============================================== */
+
+.button {
+    -fx-background-color: -color-bg-card;
+    -fx-text-fill: -color-fg-primary;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-border-color: -color-border;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 2, 0, 0);
+}
+
+.button:hover {
+    -fx-background-color: derive(-color-bg-card, 10%);
+    -fx-border-color: -color-accent;
+}
+
+.button:pressed {
+    -fx-background-color: derive(-color-bg-card, -5%);
+    -fx-effect: none;
+    -fx-translate-y: 1px;
+}
+
+/* Botões Gigantes da Home */
+.big-action-btn {
+    -fx-background-color: -color-bg-card;
+    -fx-text-fill: -color-fg-primary;
+    -fx-font-size: 16px;
+    -fx-background-radius: 12px;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 12px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 8, 4, 0, 1);
+}
+.big-action-btn:hover {
+    -fx-text-fill: -color-accent;
+    -fx-background-color: derive(-color-bg-card, 5%);
+}
+
+/* ===============================================
+   4. INPUTS (Efeito Afundado Dark)
+   =============================================== */
+
+.text-field, .text-area, .date-picker .text-field, .combo-box {
+    -fx-background-color: -color-bg-input;
+    -fx-text-fill: -color-fg-primary;
+    -fx-prompt-text-fill: derive(-color-fg-secondary, -20%);
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: transparent;
+    -fx-effect: inner-shadow(three-pass-box, rgba(0,0,0,0.5), 3, 0, 0, 1);
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused {
+    -fx-background-color: -color-bg-input;
+    -fx-border-color: -color-accent;
+    -fx-effect: dropshadow(three-pass-box, -color-accent, 5, 0, 0, 0);
+}
+
+/* Combo Box Dropdown (Agora combinando com a tabela) */
+.combo-box-popup .list-view {
+    -fx-background-color: -color-bg-card;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 10, 0, 0, 2);
+}
+.combo-box-popup .list-view .list-cell {
+    -fx-text-fill: -color-fg-primary;
+}
+.combo-box-popup .list-view .list-cell:filled:selected,
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: -color-selection-bg; /* Fundo neutro */
+    -fx-text-fill: -color-accent; /* Texto Laranja */
+}
+
+/* ===============================================
+   5. TABELAS E LISTAS (SELEÇÃO ELEGANTE)
+   =============================================== */
+
+.table-view, .list-view {
+    -fx-background-color: transparent;
+    -fx-base: -color-bg-card;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -color-border transparent;
+    -fx-font-weight: bold;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -color-fg-secondary;
+}
+
+/* --- MUDANÇA PRINCIPAL AQUI --- */
+
+/* Hover na linha (Cinza levemente mais claro que o fundo) */
+.table-row-cell:hover, .list-cell:hover {
+    -fx-background-color: derive(-color-bg-card, 5%);
+}
+
+/* Linha Selecionada (Fundo Neutro + Texto Laranja) */
+.table-row-cell:selected, .list-cell:selected {
+    -fx-background-color: -color-selection-bg; /* Usa o cinza-azulado (#3f3f50) */
+    -fx-text-fill: -color-accent; /* Texto Laranja para destaque */
+}
+
+/* Garante que o texto dentro das células mude para laranja ao selecionar */
+.table-row-cell:selected .text,
+.list-cell:selected .text {
+    -fx-fill: -color-accent;
+}
+
+/* ===============================================
+   6. SCROLLBARS (Dark Modernas)
+   =============================================== */
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+.scroll-bar .thumb {
+    -fx-background-color: #4a4a5e; /* Cinza médio */
+    -fx-background-radius: 10px;
+}
+.scroll-bar .thumb:hover {
+    -fx-background-color: -color-accent; /* Brilha ao passar o mouse */
+}
+.scroll-bar .track {
+    -fx-background-color: transparent;
+}
